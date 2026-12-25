@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes aurora-flow {
+  0% {
+    background-position: 0% 50%, 100% 20%, 50% 80%;
+  }
+  50% {
+    background-position: 100% 30%, 10% 80%, 80% 20%;
+  }
+  100% {
+    background-position: 0% 50%, 100% 20%, 50% 80%;
+  }
+}
+
+@keyframes gradient-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float-orb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.06);
+  }
+}
+
+.aurora-mesh {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 20% 10%, rgba(139, 92, 246, 0.28), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 82% 16%, rgba(6, 182, 212, 0.24), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 50% 72%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 70% 60%, rgba(245, 158, 11, 0.12), transparent 68%);
+  background-size: 150% 150%;
+  animation: aurora-flow 16s ease-in-out infinite;
+}
+
+.dot-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .dot-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+.animate-gradient-text {
+  background-size: 220% 220%;
+  animation: gradient-shimmer 7s ease infinite;
+}
+
+.animate-float-orb {
+  animation: float-orb 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .aurora-mesh,
+  .animate-gradient-text,
+  .animate-float-orb {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.55);
+}
