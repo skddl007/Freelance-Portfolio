@@ -1,14 +1,23 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Copy, ExternalLink, FileText, Github, Linkedin, Search, X } from 'lucide-react';
+import { ArrowRight, Calendar, Copy, ExternalLink, FileText, Github, Linkedin, Search, X } from 'lucide-react';
 import { PROFILE } from '../data/freelanceData';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 
-export function CommandPalette({ open, onClose }) {
+export function CommandPalette({ open, onClose, onOpenBookCall }) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
   const actions = [
+    {
+      label: 'Book a 15-Min Free AI Call',
+      hint: 'Audit repetitive tasks, AI tools & custom agents',
+      icon: <Calendar className="h-4 w-4 text-emerald-500" />,
+      run: () => {
+        onClose();
+        onOpenBookCall?.('daily-task-audit');
+      },
+    },
     {
       label: 'Freelance Services & Deliverables',
       hint: 'SaaS MVPs, AI Agents & Scaling',

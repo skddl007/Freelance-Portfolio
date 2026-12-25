@@ -62,6 +62,85 @@ export const FREELANCE_NUMBERS = [
   },
 ];
 
+export const CALL_TOPICS = [
+  {
+    id: 'daily-task-audit',
+    label: 'Automate Repetitive Daily Tasks',
+    summary: 'Find the right AI tool or custom AI agent for your daily workflow',
+  },
+  {
+    id: 'lead-whatsapp-agent',
+    label: 'Stop Losing Leads · WhatsApp Auto-Reply',
+    summary: '24/7 instant AI message replies, lead capture & auto follow-up',
+  },
+  {
+    id: 'doctor-ai-receptionist',
+    label: 'Doctor / Clinic Off-Duty AI Call Assistant',
+    summary: 'Pick up missed patient calls after hours + book slots on WhatsApp',
+  },
+  {
+    id: 'restaurant-qr-menu',
+    label: 'Restaurant QR Menu & Table Ordering',
+    summary: 'Scan-to-order digital menu, kitchen tickets & UPI/Razorpay checkout',
+  },
+  {
+    id: 'custom-saas',
+    label: 'Custom SaaS MVP / AI System',
+    summary: 'Full-stack product build like LibraryConnekto, AutoPrint, or PKL AI',
+  },
+];
+
+export const BUSINESS_SOLUTIONS = [
+  {
+    id: 'whatsapp-lead-agent',
+    badge: 'Stop Losing Leads',
+    title: 'WhatsApp & Message Auto-Reply Agent',
+    painPoint: 'Losing high-intent leads because no one replies to WhatsApp or DM inquiries on time?',
+    solution:
+      '24/7 AI messaging agent that replies in under 5 seconds, answers pricing/service FAQs, qualifies leads, and schedules calls automatically.',
+    impact: '0 missed inquiries · Instant 24/7 reply',
+    accent: 'emerald',
+    topicId: 'lead-whatsapp-agent',
+    tags: ['WhatsApp API', 'AI Auto-Reply', 'Lead Capture', 'CRM Sync'],
+  },
+  {
+    id: 'doctor-call-assistant',
+    badge: 'For Doctors & Clinics',
+    title: 'Off-Duty AI Call Assistant & Receptionist',
+    painPoint: 'Receptionist off-duty or phone line busy? Patients call once and book with another clinic.',
+    solution:
+      'AI voice call assistant + WhatsApp automation agent that picks up after-hours calls naturally, shares clinic timings, and confirms appointments.',
+    impact: '24/7 call pickup · Automated patient booking',
+    accent: 'cyan',
+    topicId: 'doctor-ai-receptionist',
+    tags: ['AI Voice Agent', 'Whisper / TTS', 'WhatsApp Booking', 'Reminders'],
+  },
+  {
+    id: 'restaurant-qr-order',
+    badge: 'For Restaurants & Cafes',
+    title: 'Restaurant QR Menu & Table Ordering',
+    painPoint: 'Slow waiter order taking, printed menu reprints, and heavy aggregator commissions?',
+    solution:
+      'Customers scan a table QR code, browse a fast photo menu, place orders straight to the kitchen counter, and pay seamlessly via UPI or card.',
+    impact: 'Faster table turnover · Zero commission',
+    accent: 'amber',
+    topicId: 'restaurant-qr-menu',
+    tags: ['QR Menu', 'Live Cart', 'Kitchen Dashboard', 'UPI / Razorpay'],
+  },
+  {
+    id: 'daily-efficiency-ai',
+    badge: '15-Min AI Advisory',
+    title: 'Daily Task Automation & Right AI Tooling',
+    painPoint: 'Doing the same manual copy-paste, reporting, or ops task every single day?',
+    solution:
+      'Book a 15-min call — we tell you which ready AI tool solves it immediately, or deploy a custom AI agent built specifically around your team.',
+    impact: '10× work efficiency · Save hours daily',
+    accent: 'violet',
+    topicId: 'daily-task-audit',
+    tags: ['AI Tool Audit', 'Custom AI Agents', 'Playwright', 'LLM Workflows'],
+  },
+];
+
 export const SERVICES = [
   {
     id: 'saas-mvp',

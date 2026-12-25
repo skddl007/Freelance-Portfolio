@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
+  Calendar,
   Check,
   Code2,
   Copy,
@@ -16,15 +17,16 @@ import { PROFILE } from '../data/freelanceData';
 import { SpotlightCard } from './MotionPrimitives';
 
 const PROJECT_SCOPES = [
+  '15-Min AI Efficiency Audit',
+  'WhatsApp & Lead Auto-Reply Agent',
+  'Doctor Off-Duty AI Call Assistant',
+  'Restaurant QR Menu & Ordering',
   'Full-Stack SaaS / MVP',
-  'AI Agents / RAG / NL2SQL',
-  'FastAPI / Backend Scaling',
-  'React / Next.js Modernization',
 ];
 
 const TIMELINES = ['ASAP (1–2 Weeks)', '2–4 Weeks', '1–2 Months', 'Ongoing Retainer'];
 
-export function ContactFooter({ preselectedService }) {
+export function ContactFooter({ preselectedService, onOpenBookCall }) {
   const [selectedScope, setSelectedScope] = useState(PROJECT_SCOPES[0]);
   const [selectedTimeline, setSelectedTimeline] = useState(TIMELINES[1]);
   const [projectNote, setProjectNote] = useState('');
@@ -167,12 +169,24 @@ export function ContactFooter({ preselectedService }) {
                 </span>
               </div>
 
-              <a
-                href={mailtoHref}
+              <button
+                type="button"
+                onClick={() => onOpenBookCall?.('daily-task-audit')}
                 className="inline-flex items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-600/25 transition-all hover:brightness-110"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
+                  <Calendar className="h-4 w-4" />
+                  <span>Book 15-Min Call Slot</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+
+              <a
+                href={mailtoHref}
+                className="inline-flex items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0D1117] transition-colors hover:border-cyan-400 dark:border-white/15 dark:bg-[#0B0E17] dark:text-white"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4 text-violet-500 dark:text-cyan-400" />
                   <span>Send Project Email</span>
                 </span>
                 <ArrowUpRight className="h-4 w-4" />

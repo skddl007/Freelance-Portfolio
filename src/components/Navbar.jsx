@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Command, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { Calendar, Command, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/freelanceData';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 
@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: 'Repos', href: '#repos' },
 ];
 
-export function Navbar({ dark, onToggleTheme, onOpenPalette }) {
+export function Navbar({ dark, onToggleTheme, onOpenPalette, onOpenBookCall }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -69,13 +69,14 @@ export function Navbar({ dark, onToggleTheme, onOpenPalette }) {
             {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-violet-600" />}
           </button>
 
-          <a
-            href="#contact"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 text-xs font-bold text-white shadow-lg shadow-violet-600/20 transition-all hover:brightness-110 sm:text-sm"
+          <button
+            type="button"
+            onClick={() => onOpenBookCall?.('daily-task-audit')}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-3.5 text-xs font-bold text-white shadow-lg shadow-violet-600/20 transition-all hover:brightness-110 sm:px-4 sm:text-sm"
           >
-            <span>Hire Me</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+            <Calendar className="h-3.5 w-3.5" />
+            <span>Book 15-Min Call</span>
+          </button>
 
           <button
             type="button"

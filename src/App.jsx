@@ -10,12 +10,21 @@ import { TrackRecordSection } from './components/TrackRecordSection';
 import { CodeArchiveSection } from './components/CodeArchiveSection';
 import { ContactFooter } from './components/ContactFooter';
 import { CommandPalette } from './components/CommandPalette';
+import { BookCallModal } from './components/BookCallModal';
 import { ScrollProgressBar } from './components/MotionPrimitives';
 
 export function App() {
   const [dark, setDark] = useState(true);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+  const [bookCallState, setBookCallState] = useState({
+    open: false,
+    topicId: 'daily-task-audit',
+  });
+
+  const openBookCall = (topicId = 'daily-task-audit') => {
+    setBookCallState({ open: true, topicId });
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -45,18 +54,34 @@ export function App() {
           dark={dark}
           onToggleTheme={() => setDark((d) => !d)}
           onOpenPalette={() => setPaletteOpen(true)}
+          onOpenBookCall={openBookCall}
         />
         <main>
-          <Hero />
+          <Hero onOpenBookCall={openBookCall} />
           <MetricsStrip />
-          <ServicesSection onSelectService={setSelectedService} />
+          <ServicesSection
+            onSelectService={setSelectedService}
+            onOpenBookCall={openBookCall}
+          />
           <FreelanceProjectsSection />
           <ProcessSection />
           <TrackRecordSection />
           <CodeArchiveSection />
         </main>
-        <ContactFooter preselectedService={selectedService} />
-        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+        <ContactFooter
+          preselectedService={selectedService}
+          onOpenBookCall={openBookCall}
+        />
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onOpenBookCall={openBookCall}
+        />
+        <BookCallModal
+          open={bookCallState.open}
+          initialTopicId={bookCallState.topicId}
+          onClose={() => setBookCallState((prev) => ({ ...prev, open: false }))}
+        />
       </div>
     </MotionConfig>
   );

@@ -9,12 +9,12 @@ import {
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Calendar,
   Check,
   Copy,
   Github,
   Linkedin,
   Mail,
-  MessageSquare,
   ShieldCheck,
   Sparkles,
   Zap,
@@ -88,7 +88,7 @@ function MaskedLine({ children, delay = 0 }) {
   );
 }
 
-export function Hero() {
+export function Hero({ onOpenBookCall }) {
   const shouldReduceMotion = useReducedMotion();
   const [slideIdx, setSlideIdx] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -212,14 +212,15 @@ export function Hero() {
           className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
         >
           <MagneticButton>
-            <a
-              href="#contact"
+            <button
+              type="button"
+              onClick={() => onOpenBookCall?.('daily-task-audit')}
               className="group inline-flex h-12 items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 px-7 text-sm font-bold text-white shadow-xl shadow-violet-600/25 transition-all hover:brightness-110"
             >
-              <MessageSquare className="h-4 w-4" />
-              <span>Start a Project</span>
+              <Calendar className="h-4 w-4" />
+              <span>Book a 15-Min AI Call</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </button>
           </MagneticButton>
 
           <a
